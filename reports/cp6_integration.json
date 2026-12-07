@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-12-07T13:27:46+00:00",
+  "mode": "file",
+  "limit": 20000,
+  "batch": {
+    "rows": 20000,
+    "views": 190148653089,
+    "avg_views": 9507432.65445,
+    "distinct_keys": 20000
+  },
+  "streaming": {
+    "silver_rows": 20000,
+    "silver_views": 45289497833,
+    "avg_views": 2264474.89165,
+    "distinct_keys": 20000,
+    "gold_rows": 3479,
+    "gold_views": 45289497833
+  },
+  "quality": {
+    "null_keys": 0,
+    "duplicate_keys": 0,
+    "no_nulls": true,
+    "grain_unique": true,
+    "views_match": true
+  },
+  "integration_passed": true
+}

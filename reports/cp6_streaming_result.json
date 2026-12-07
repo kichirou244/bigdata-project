@@ -1,0 +1,16 @@
+{
+  "mode": "file",
+  "trigger": "5 seconds",
+  "limit_records": 20000,
+  "silver_output": {
+    "files": 3,
+    "bytes": 2655801,
+    "mb": 2.66
+  },
+  "gold_output": {
+    "files": 1,
+    "bytes": 136637,
+    "mb": 0.14
+  },
+  "status": "completed"
+}

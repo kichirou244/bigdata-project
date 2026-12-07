@@ -1,0 +1,5 @@
+{
+  "mock_dir": "E:\\bigdata-project\\data\\streaming\\mock_kafka",
+  "total_records": 20000,
+  "total_batches": 20
+}

@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-07T13:27:46+00:00",
+  "mode": "file",
+  "limit": 20000,
+  "null_keys": 0,
+  "duplicate_keys": 0,
+  "no_nulls": true,
+  "grain_unique": true,
+  "views_match": true,
+  "integration_passed": true,
+  "batch_rows": 20000,
+  "stream_rows": 20000,
+  "gold_rows": 3479,
+  "generated_at_utc": "2026-12-07T13:27:46+00:00"
+}

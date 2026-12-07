@@ -91,3 +91,63 @@ From `E:\bigdata-project`:
 - **Nhóm 1**: Trương Đình Phúc, Phan Đình Bảo, Trần Thị Khánh Linh, Đoàn Ngọc Trân Châu
 - **Môn**: Big Data — Đồ án 5: Storage & Serving
 - **Thời gian**: Đồ án 5 sử dụng kiến thức Buổi 11 (NoSQL/Data Lake/Parquet/Medallion) + Buổi 12 (Storage & Serving)
+
+---
+
+## 🔄 CHECKPOINT 6 — Kafka & Structured Streaming
+
+### Mục tiêu
+Xây dựng **Streaming Pipeline** cho YouTube Trending Analytics, dựa trên kiến thức Buổi 13 (Kafka/Structured Streaming) + Buổi 14 (Integration & Testing), kế thừa Đồ án 5.
+
+Luồng:
+```
+Silver Parquet (batch CP5)
+    → Kafka topic (hoặc mô phỏng file stream)
+    → Spark Structured Streaming (consume, transform, aggregate)
+    → Sink: streaming Silver + batch Gold + Console
+```
+
+### Thành phần
+| File | Mô tả |
+|------|-------|
+| `src/cp6_kafka_producer.py` | Gửi Silver records lên Kafka (mode file/kafka) |
+| `src/cp6_streaming.py` | Consume, transform, ghi Silver (append) + Gold (batch) |
+| `src/cp6_integration.py` | Integration test end-to-end |
+| `reports/cp6_integration.json` | Integration result (PASSED) |
+| `reports/cp6_quality.json` | Quality gate (null_keys=0, dup_keys=0, grain_unique=true) |
+| `reports/cp6_streaming_result.json` | Streaming output stats |
+| `docs/Checkpoint6_Report_YouTube_Trending.pptx` | Slide 6 trang |
+
+### Kết quả chính
+| Chỉ số | Giá trị |
+|--------|---------|
+| Mode | file (mô phỏng Kafka, không cần server thật) |
+| Limit records | 20.000 (tránh OOM local 4g) |
+| Batch rows | 20.000 |
+| Stream rows | 20.000 |
+| Null keys | 0 |
+| Duplicate keys | 0 |
+| Grain unique | true |
+| Integration passed | true |
+| Silver output | 3 files, 2.66 MB |
+| Gold output | 1 file, 0.14 MB |
+
+### Lệnh chạy
+```powershell
+.venv\Scripts\python.exe src\cp6_kafka_producer.py --mode file --limit 20000
+.venv\Scripts\python.exe src\cp6_streaming.py --mode file --trigger "5 seconds" --limit-records 20000
+.venv\Scripts\python.exe src\cp6_integration.py
+```
+
+### Ghi chú
+- Nếu có Kafka server thật, chuyển sang `--mode kafka`
+- Chỉ stream 20.000 records để tránh OutOfMemoryError trên local (4g driver)
+- Streaming output ghi ra `data/streaming/` (không commit, tạo lại bằng pipeline)
+
+---
+
+## 📄 Liên hệ / Thành viên nhóm
+- **Nhóm 1**: Trương Đình Phúc, Phan Đình Bảo, Trần Thị Khánh Linh, Đoàn Ngọc Trân Châu
+- **Môn**: Big Data
+- **Đồ án 5**: Storage & Serving (Buổi 11 + 12)
+- **Đồ án 6**: Kafka & Structured Streaming (Buổi 13 + 14)

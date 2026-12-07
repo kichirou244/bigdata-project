@@ -1,0 +1,18 @@
+2026-12-07T13:03:05+00:00 | === CP6 Kafka Producer mode=file limit=5000 spark=3.5.1 ===
+2026-12-07T13:03:12+00:00 | [PRODUCER] Đọc 5000 records từ Silver
+2026-12-07T13:03:12+00:00 | [DONE] {"mock_dir": "E:\\bigdata-project\\data\\streaming\\mock_kafka", "total_records": 5000, "total_batches": 5}
+2026-12-07T13:11:10+00:00 | === CP6 Kafka Producer mode=file limit=5000 spark=3.5.1 ===
+2026-12-07T13:11:16+00:00 | [PRODUCER] Đọc 5000 records từ Silver
+2026-12-07T13:11:16+00:00 | [DONE] {"mock_dir": "E:\\bigdata-project\\data\\streaming\\mock_kafka", "total_records": 5000, "total_batches": 5}
+2026-12-07T13:16:55+00:00 | === CP6 Kafka Producer mode=file limit=20000 spark=3.5.1 ===
+2026-12-07T13:17:02+00:00 | [PRODUCER] Đọc 20000 records từ Silver
+2026-12-07T13:17:02+00:00 | [DONE] {"mock_dir": "E:\\bigdata-project\\data\\streaming\\mock_kafka", "total_records": 20000, "total_batches": 20}
+2026-12-07T13:19:52+00:00 | === CP6 Kafka Producer mode=file limit=20000 spark=3.5.1 ===
+2026-12-07T13:19:58+00:00 | [PRODUCER] Đọc 20000 records từ Silver
+2026-12-07T13:19:58+00:00 | [DONE] {"mock_dir": "E:\\bigdata-project\\data\\streaming\\mock_kafka", "total_records": 20000, "total_batches": 20}
+2026-12-07T13:22:37+00:00 | === CP6 Kafka Producer mode=file limit=20000 spark=3.5.1 ===
+2026-12-07T13:22:44+00:00 | [PRODUCER] Đọc 20000 records từ Silver
+2026-12-07T13:22:44+00:00 | [DONE] {"mock_dir": "E:\\bigdata-project\\data\\streaming\\mock_kafka", "total_records": 20000, "total_batches": 20}
+2026-12-07T13:25:16+00:00 | === CP6 Kafka Producer mode=file limit=20000 spark=3.5.1 ===
+2026-12-07T13:25:24+00:00 | [PRODUCER] Đọc 20000 records từ Silver
+2026-12-07T13:25:24+00:00 | [DONE] {"mock_dir": "E:\\bigdata-project\\data\\streaming\\mock_kafka", "total_records": 20000, "total_batches": 20}
