@@ -82,15 +82,31 @@ def load_config(path: str) -> dict:
         return json.load(f)
 
 
+def ensure_local_temp() -> Path:
+    """Đưa toàn bộ temp của Spark/JVM sang ổ chứa project (không ghi ổ C)."""
+    tmp_root = ROOT / ".tmp"
+    spark_local = tmp_root / "spark-local"
+    for d in (tmp_root, spark_local):
+        d.mkdir(parents=True, exist_ok=True)
+    for var in ("TEMP", "TMP", "TMPDIR"):
+        os.environ[var] = str(tmp_root)
+    return tmp_root
+
+
 def build_spark(cfg: dict) -> SparkSession:
     ensure_hadoop_home()
+    tmp_root = ensure_local_temp()
     memory = cfg.get("spark_driver_memory", "4g")
     shuffle_parts = cfg.get("shuffle_partitions", "64")
+    java_tmp = f"-Djava.io.tmpdir={tmp_root}"
     return (
         SparkSession.builder
         .appName("checkpoint3-youtube-trending-pipeline")
         .master("local[*]")
         .config("spark.driver.memory", memory)
+        .config("spark.local.dir", str(tmp_root / "spark-local"))
+        .config("spark.driver.extraJavaOptions", java_tmp)
+        .config("spark.executor.extraJavaOptions", java_tmp)
         .config("spark.sql.session.timeZone", "UTC")
         .config("spark.sql.shuffle.partitions", shuffle_parts)
         .config("spark.sql.legacy.timeParserPolicy", "LEGACY")

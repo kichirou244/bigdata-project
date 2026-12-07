@@ -1,0 +1,18 @@
+{
+  "input_rows": 6094047,
+  "accepted_rows": 6074658,
+  "rejected_rows": 19389,
+  "source": "raw:E:\\bigdata-project\\data\\work\\split\\trending_yt_videos_113_countries",
+  "silver_dir": "E:\\bigdata-project\\data\\silver\\youtube_trending\\daily",
+  "silver_stats": {
+    "files": 37,
+    "bytes": 662747700,
+    "mb": 662.75
+  },
+  "snapshot_id": "run_20261020T143013Z",
+  "ingested_at_utc": "2026-10-20T14:30:13+00:00",
+  "rows": 6074658,
+  "distinct_countries": 113,
+  "min_date": "2023-10-26",
+  "max_date": "2026-10-20"
+}

@@ -30,6 +30,17 @@ logs/*
 spark-warehouse/
 metastore_db/
 derby.log
+# temp của Spark/Python (ép sang ổ project, không dùng ổ C)
+.tmp/
+
+# --- output lớn: benchmark outputs được tạo lại khi chạy pipeline, không commit ---
+output/
+data/benchmark5/
+data/gold/_rerun/
+# Parquet dữ liệu xử lý (tái tạo bằng pipeline, không commit)
+data/silver/**/*.parquet
+data/gold/**/*.parquet
+data/gold/**/*.crc
 
 # --- binary Hadoop (winutils) tải theo hướng dẫn README mục 2b ---
 hadoop/

@@ -14,3 +14,27 @@ Spark    : 3.5.1
 Count    : 1000000 (mong đợi 1000000)
 RESULT : PASS
 
+=== env_check 2026-12-07T12:04:30+00:00 ===
+Python   : 3.12.10
+JAVA_HOME: D:\Code\SDK\jdk\jdk-17.0.20.1+1
+Java     : openjdk version "17.0.20.1" 2026-08-18
+Spark    : 3.5.1
+Count    : 1000000
+RESULT   : PASS
+
+=== env_check 2026-12-07T12:20:39+00:00 ===
+Python   : 3.12.10
+JAVA_HOME: D:\Code\SDK\jdk\jdk-17.0.20.1+1
+Java     : openjdk version "17.0.20.1" 2026-08-18
+Spark    : 3.5.1
+Count    : 1000000
+RESULT   : PASS
+
+=== env_check 2026-12-07T12:21:00+00:00 ===
+Python   : 3.12.10
+JAVA_HOME: D:\Code\SDK\jdk\jdk-17.0.20.1+1
+Java     : openjdk version "17.0.20.1" 2026-08-18
+Spark    : 3.5.1
+Count    : 1000000
+RESULT   : PASS
+

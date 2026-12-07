@@ -1,0 +1,26 @@
+{
+  "daily_country": {
+    "path": "E:\\bigdata-project\\data\\gold\\youtube_trending\\daily_country",
+    "files": 37,
+    "bytes": 5012934,
+    "mb": 5.01
+  },
+  "daily_channel": {
+    "path": "E:\\bigdata-project\\data\\gold\\youtube_trending\\daily_channel",
+    "files": 37,
+    "bytes": 195491663,
+    "mb": 195.49
+  },
+  "channel_monthly": {
+    "path": "E:\\bigdata-project\\data\\gold\\youtube_trending\\channel_monthly",
+    "files": 37,
+    "bytes": 25178160,
+    "mb": 25.18
+  },
+  "video_lifetime": {
+    "path": "E:\\bigdata-project\\data\\gold\\youtube_trending\\video_lifetime",
+    "files": 8,
+    "bytes": 151578118,
+    "mb": 151.58
+  }
+}

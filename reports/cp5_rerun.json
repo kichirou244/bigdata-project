@@ -1,0 +1,35 @@
+{
+  "daily_country": {
+    "rows_main": 122938,
+    "rows_rerun": 122938,
+    "rows_equal": true,
+    "diff_main_minus_rerun": 0,
+    "diff_rerun_minus_main": 0,
+    "logic_equal": true
+  },
+  "daily_channel": {
+    "rows_main": 5713713,
+    "rows_rerun": 5713713,
+    "rows_equal": true,
+    "diff_main_minus_rerun": 0,
+    "diff_rerun_minus_main": 0,
+    "logic_equal": true
+  },
+  "channel_monthly": {
+    "rows_main": 966427,
+    "rows_rerun": 966427,
+    "rows_equal": true,
+    "diff_main_minus_rerun": 0,
+    "diff_rerun_minus_main": 0,
+    "logic_equal": true
+  },
+  "video_lifetime": {
+    "rows_main": 1592208,
+    "rows_rerun": 1592208,
+    "rows_equal": true,
+    "diff_main_minus_rerun": 0,
+    "diff_rerun_minus_main": 0,
+    "logic_equal": true
+  },
+  "all_equal": true
+}

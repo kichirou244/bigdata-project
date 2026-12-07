@@ -1,0 +1,52 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- Sort (7)
+   +- Exchange (6)
+      +- HashAggregate (5)
+         +- Exchange (4)
+            +- HashAggregate (3)
+               +- Project (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [4]: [country_code#135, views#138L, views_per_hour#141, year_month#142]
+Batched: true
+Location: InMemoryFileIndex [file:/E:/bigdata-project/data/benchmark5/partitioned_parquet]
+PartitionFilters: [isnotnull(year_month#142), (year_month#142 = 2026-10)]
+ReadSchema: struct<country_code:string,views:bigint,views_per_hour:double>
+
+(2) Project
+Output [3]: [country_code#135, views#138L, views_per_hour#141]
+Input [4]: [country_code#135, views#138L, views_per_hour#141, year_month#142]
+
+(3) HashAggregate
+Input [3]: [country_code#135, views#138L, views_per_hour#141]
+Keys [1]: [country_code#135]
+Functions [3]: [partial_count(1), partial_sum(views#138L), partial_avg(views_per_hour#141)]
+Aggregate Attributes [4]: [count#575L, sum#576L, sum#577, count#578L]
+Results [5]: [country_code#135, count#579L, sum#580L, sum#581, count#582L]
+
+(4) Exchange
+Input [5]: [country_code#135, count#579L, sum#580L, sum#581, count#582L]
+Arguments: hashpartitioning(country_code#135, 8), ENSURE_REQUIREMENTS, [plan_id=1437]
+
+(5) HashAggregate
+Input [5]: [country_code#135, count#579L, sum#580L, sum#581, count#582L]
+Keys [1]: [country_code#135]
+Functions [3]: [count(1), sum(views#138L), avg(views_per_hour#141)]
+Aggregate Attributes [3]: [count(1)#568L, sum(views#138L)#569L, avg(views_per_hour#141)#570]
+Results [4]: [country_code#135, count(1)#568L AS snapshots#565L, sum(views#138L)#569L AS total_views#566L, round(avg(views_per_hour#141)#570, 2) AS avg_views_per_hour#567]
+
+(6) Exchange
+Input [4]: [country_code#135, snapshots#565L, total_views#566L, avg_views_per_hour#567]
+Arguments: rangepartitioning(total_views#566L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=1440]
+
+(7) Sort
+Input [4]: [country_code#135, snapshots#565L, total_views#566L, avg_views_per_hour#567]
+Arguments: [total_views#566L DESC NULLS LAST], true, 0
+
+(8) AdaptiveSparkPlan
+Output [4]: [country_code#135, snapshots#565L, total_views#566L, avg_views_per_hour#567]
+Arguments: isFinalPlan=false
+

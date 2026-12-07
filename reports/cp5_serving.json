@@ -1,0 +1,39 @@
+{
+  "serve_month": "2026-10",
+  "serve_country": "US",
+  "queries": {
+    "market_overview": {
+      "sql": "SELECT country_name, SUM(total_views) AS total_views, SUM(snapshots) AS snapshots, SUM(unique_videos) AS video_days, ROUND(AVG(engagement_rate), 6) AS avg_engagement_rate FROM daily_country WHERE year_month = '2026-10' GROUP BY country_name ORDER BY total_views DESC LIMIT 10",
+      "runs_seconds": [
+        0.8254,
+        0.2111,
+        0.2002
+      ],
+      "median_seconds": 0.2111,
+      "rows": 10,
+      "output_csv": "E:\\bigdata-project\\reports\\cp5_serving_market_overview.csv"
+    },
+    "top_channels": {
+      "sql": "SELECT country_name, channel_title, SUM(total_views) AS total_views, SUM(unique_videos) AS video_days, ROUND(AVG(engagement_rate), 6) AS avg_engagement_rate FROM daily_channel WHERE year_month = '2026-10' AND country_code = 'US' GROUP BY country_name, channel_title ORDER BY total_views DESC LIMIT 10",
+      "runs_seconds": [
+        0.4627,
+        0.2171,
+        0.213
+      ],
+      "median_seconds": 0.2171,
+      "rows": 10,
+      "output_csv": "E:\\bigdata-project\\reports\\cp5_serving_top_channels.csv"
+    },
+    "top_retention_videos": {
+      "sql": "SELECT video_id, title, channel_title, retention_days, peak_views, avg_views_per_hour FROM video_lifetime WHERE country_code = 'US' ORDER BY retention_days DESC, peak_views DESC LIMIT 10",
+      "runs_seconds": [
+        0.5621,
+        0.3279,
+        0.3617
+      ],
+      "median_seconds": 0.3617,
+      "rows": 10,
+      "output_csv": "E:\\bigdata-project\\reports\\cp5_serving_top_retention_videos.csv"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "dataset": "youtube_trending",
+  "snapshot": "run_20261020T143013Z",
+  "layers": {
+    "bronze": {
+      "path": "data/raw/youtube_trending/ingest_date=2026-10-20/run_20261020T143013Z",
+      "grain": "1 dòng CSV gốc (có thể multi-line trong description)",
+      "rule": "raw bất biến, có manifest + sha256"
+    },
+    "silver": {
+      "path": "data/silver/youtube_trending/daily",
+      "grain": "1 video_id x 1 country_code x 1 trending_date",
+      "key": [
+        "video_id",
+        "country_code",
+        "trending_date"
+      ],
+      "partition": "year_month",
+      "format": "Parquet + Snappy",
+      "quality": "views >= 0, video_id/date/country not null, dedup theo key"
+    },
+    "gold": {
+      "daily_country": "1 trending_date x 1 country_code",
+      "daily_channel": "1 trending_date x 1 country_code x 1 channel_title",
+      "channel_monthly": "1 year_month x 1 country_code x 1 channel_title",
+      "video_lifetime": "1 video_id x 1 country_code"
+    }
+  },
+  "kpi": {
+    "total_views": "SUM(views) trên Silver đã dedup (mỗi video/day 1 dòng) — không cộng dồn nhiều snapshot trùng",
+    "unique_videos": "COUNT(DISTINCT video_id)",
+    "engagement_rate": "(total_likes + total_comments) / total_views",
+    "views_per_hour": "delta_views / delta_hours giữa 2 snapshot liên tiếp của cùng video/country",
+    "monthly_views": "SUM(max(views) của từng video trong tháng) — tránh double count snapshot",
+    "retention_days": "COUNT(DISTINCT trending_date) video xuất hiện trong trending"
+  },
+  "freshness": "batch theo snapshot ngày; Gold cập nhật khi chạy lại pipeline"
+}

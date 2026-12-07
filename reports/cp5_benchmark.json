@@ -1,0 +1,60 @@
+{
+  "protocol": {
+    "same_dataset": "Silver 10 cột, cùng snapshot",
+    "query": "SELECT country_code, COUNT(*) AS snapshots, SUM(views) AS total_views, ROUND(AVG(views_per_hour), 2) AS avg_views_per_hour FROM bench WHERE year_month = '2026-10' GROUP BY country_code ORDER BY total_views DESC",
+    "filter": "year_month=2026-10",
+    "spark": "3.5.1",
+    "master": "local[*]",
+    "shuffle_partitions": "8",
+    "warmup": 1,
+    "runs_per_format": 3,
+    "order": "luân phiên xuôi/ngược"
+  },
+  "sizes": {
+    "csv": {
+      "files": 8,
+      "bytes": 512208363,
+      "mb": 512.21
+    },
+    "parquet": {
+      "files": 8,
+      "bytes": 213707714,
+      "mb": 213.71
+    },
+    "partitioned_parquet": {
+      "files": 37,
+      "bytes": 133848296,
+      "mb": 133.85
+    }
+  },
+  "runs_seconds": {
+    "csv": [
+      1.0203,
+      0.8544,
+      0.8537
+    ],
+    "parquet": [
+      0.227,
+      0.2472,
+      0.2383
+    ],
+    "partitioned_parquet": [
+      0.2059,
+      0.1712,
+      0.1433
+    ]
+  },
+  "median_seconds": {
+    "csv": 0.8544,
+    "parquet": 0.2383,
+    "partitioned_parquet": 0.1712
+  },
+  "correctness": {
+    "csv_vs_parquet": true,
+    "csv_vs_partitioned": true
+  },
+  "storage_saving_pct_csv_vs_parquet": 58.28,
+  "speedup_csv_over_parquet": 3.59,
+  "speedup_csv_over_partitioned": 4.99,
+  "generated_at_utc": "2026-12-07T12:24:10+00:00"
+}

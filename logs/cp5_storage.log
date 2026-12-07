@@ -1,0 +1,57 @@
+2026-12-07T12:08:11+00:00 | === CP5 stage=silver source=raw spark=3.5.1 ===
+2026-12-07T12:10:13+00:00 | === CP5 stage=silver source=raw spark=3.5.1 ===
+2026-12-07T12:10:32+00:00 | [SILVER] {"input_rows": 167866, "accepted_rows": 167657, "rejected_rows": 209, "source": "raw:E:\\bigdata-project\\data\\work\\split\\trending_yt_videos_113_countries", "silver_dir": "E:\\bigdata-project\\data\\silver\\youtube_trending\\daily", "silver_stats": {"files": 2, "bytes": 18801183, "mb": 18.8}, "snapshot_id": "run_20261020T143013Z", "ingested_at_utc": "2026-10-20T14:30:13+00:00", "rows": 167657, "distinct_countries": 113, "min_date": "2026-09-20", "max_date": "2026-10-20"}
+2026-12-07T12:10:32+00:00 | [DONE]
+2026-12-07T12:10:42+00:00 | === CP5 stage=gold source=raw spark=3.5.1 ===
+2026-12-07T12:10:50+00:00 | [GOLD] daily_country: {'files': 2, 'bytes': 147432, 'mb': 0.15}
+2026-12-07T12:10:52+00:00 | [GOLD] daily_channel: {'files': 2, 'bytes': 5430865, 'mb': 5.43}
+2026-12-07T12:10:55+00:00 | [GOLD] channel_monthly: {'files': 2, 'bytes': 973578, 'mb': 0.97}
+2026-12-07T12:10:57+00:00 | [GOLD] video_lifetime: {'files': 8, 'bytes': 5034080, 'mb': 5.03}
+2026-12-07T12:10:59+00:00 | [DONE]
+2026-12-07T12:11:09+00:00 | === CP5 stage=quality source=processed spark=3.5.1 ===
+2026-12-07T12:11:17+00:00 | [QUALITY] {"snapshot": "run_20261020T143013Z", "input_rows": 167866, "accepted_rows": 167657, "rejected_rows": 209, "reconciliation_input_ok": true, "silver_rows": 167657, "silver_duplicate_keys": 0, "silver_key_unique": true, "silver_nulls": {"video_id": 0, "trending_date": 0, "country_code": 0, "views": 0}, "silver_unmatched_country": 0, "silver_total_views": 542096195434, "gold_daily_rows": 3454, "gold_daily_distinct_keys": 3454, "gold_daily_grain_unique": true, "gold_channel_rows": 167481, "gold_channel_distinct_keys": 167481, "gold_channel_grain_unique": true, "gold_total_views": 542096195434, "gold_vs_silver_views_equal": true, "gold_vs_silver_delta": 0, "generated_at_utc": "2026-12-07T12:11:17+00:00"}
+2026-12-07T12:11:17+00:00 | [DONE]
+2026-12-07T12:11:25+00:00 | === CP5 stage=serving source=processed spark=3.5.1 ===
+2026-12-07T12:11:40+00:00 | === CP5 stage=serving source=processed spark=3.5.1 ===
+2026-12-07T12:11:43+00:00 | [SERVE] market_overview: median=0.0991s rows=0
+2026-12-07T12:11:43+00:00 | [SERVE] top_channels: median=0.0849s rows=0
+2026-12-07T12:11:44+00:00 | [SERVE] top_retention_videos: median=0.1193s rows=10
+2026-12-07T12:11:44+00:00 | [DONE]
+2026-12-07T12:12:49+00:00 | === CP5 stage=serving source=processed spark=3.5.1 ===
+2026-12-07T12:12:54+00:00 | [SERVE] market_overview: median=0.2261s rows=10
+2026-12-07T12:12:55+00:00 | [SERVE] top_channels: median=0.2593s rows=10
+2026-12-07T12:12:55+00:00 | [SERVE] top_retention_videos: median=0.0903s rows=10
+2026-12-07T12:12:55+00:00 | [DONE]
+2026-12-07T12:13:01+00:00 | === CP5 stage=benchmark source=processed spark=3.5.1 ===
+2026-12-07T12:13:04+00:00 | [BENCH] ghi CSV / Parquet / Partitioned Parquet ...
+2026-12-07T12:13:12+00:00 | [BENCH] {"protocol": {"same_dataset": "Silver 10 cột, cùng snapshot", "query": "SELECT country_code, COUNT(*) AS snapshots, SUM(views) AS total_views, ROUND(AVG(views_per_hour), 2) AS avg_views_per_hour FROM bench WHERE year_month = '2026-10' GROUP BY country_code ORDER BY total_views DESC", "filter": "year_month=2026-10", "spark": "3.5.1", "master": "local[*]", "shuffle_partitions": "8", "warmup": 1, "runs_per_format": 3, "order": "luân phiên xuôi/ngược"}, "sizes": {"csv": {"files": 8, "bytes": 13813947, "mb": 13.81}, "parquet": {"files": 8, "bytes": 5021628, "mb": 5.02}, "partitioned_parquet": {"files": 2, "bytes": 3720918, "mb": 3.72}}, "runs_seconds": {"csv": [0.3215, 0.2099, 0.2032], "parquet": [0.2456, 0.2165, 0.19], "partitioned_parquet": [0.1773, 0.1736, 0.1803]}, "median_seconds": {"csv": 0.2099, "parquet": 0.2165, "partitioned_parquet": 0.1773}, "correctness": {"csv_vs_parquet": true, "csv_vs_partitioned": true}, "storage_saving_pct_csv_vs_parquet": 63.65, "speedup_csv_over_parquet": 0.97, "speedup_csv_over_partitioned": 1.18, "generated_at_utc": "2026-12-07T12:13:12+00:00"}
+2026-12-07T12:13:12+00:00 | [DONE]
+2026-12-07T12:13:26+00:00 | === CP5 stage=all source=raw spark=3.5.1 ===
+2026-12-07T12:17:34+00:00 | [SILVER] {"input_rows": 6094047, "accepted_rows": 6074658, "rejected_rows": 19389, "source": "raw:E:\\bigdata-project\\data\\work\\split\\trending_yt_videos_113_countries", "silver_dir": "E:\\bigdata-project\\data\\silver\\youtube_trending\\daily", "silver_stats": {"files": 37, "bytes": 662747700, "mb": 662.75}, "snapshot_id": "run_20261020T143013Z", "ingested_at_utc": "2026-10-20T14:30:13+00:00", "rows": 6074658, "distinct_countries": 113, "min_date": "2023-10-26", "max_date": "2026-10-20"}
+2026-12-07T12:17:50+00:00 | [GOLD] daily_country: {'files': 37, 'bytes': 5012934, 'mb': 5.01}
+2026-12-07T12:21:29+00:00 | === CP5 stage=gold source=processed spark=3.5.1 ===
+2026-12-07T12:21:54+00:00 | [GOLD] daily_country: {'files': 37, 'bytes': 5012934, 'mb': 5.01}
+2026-12-07T12:22:11+00:00 | [GOLD] daily_channel: {'files': 37, 'bytes': 195491663, 'mb': 195.49}
+2026-12-07T12:22:24+00:00 | [GOLD] channel_monthly: {'files': 37, 'bytes': 25178160, 'mb': 25.18}
+2026-12-07T12:22:41+00:00 | [GOLD] video_lifetime: {'files': 8, 'bytes': 151578118, 'mb': 151.58}
+2026-12-07T12:22:43+00:00 | [DONE]
+2026-12-07T12:22:55+00:00 | === CP5 stage=quality source=processed spark=3.5.1 ===
+2026-12-07T12:23:11+00:00 | [QUALITY] {"snapshot": "run_20261020T143013Z", "input_rows": 6094047, "accepted_rows": 6074658, "rejected_rows": 19389, "reconciliation_input_ok": true, "silver_rows": 6074658, "silver_duplicate_keys": 0, "silver_key_unique": true, "silver_nulls": {"video_id": 0, "trending_date": 0, "country_code": 0, "views": 0}, "silver_unmatched_country": 0, "silver_total_views": 53975658373501, "gold_daily_rows": 122938, "gold_daily_distinct_keys": 122938, "gold_daily_grain_unique": true, "gold_channel_rows": 5713713, "gold_channel_distinct_keys": 5713713, "gold_channel_grain_unique": true, "gold_total_views": 53975658373501, "gold_vs_silver_views_equal": true, "gold_vs_silver_delta": 0, "generated_at_utc": "2026-12-07T12:23:11+00:00"}
+2026-12-07T12:23:11+00:00 | [DONE]
+2026-12-07T12:23:19+00:00 | === CP5 stage=serving source=processed spark=3.5.1 ===
+2026-12-07T12:23:27+00:00 | [SERVE] market_overview: median=0.2111s rows=10
+2026-12-07T12:23:28+00:00 | [SERVE] top_channels: median=0.2171s rows=10
+2026-12-07T12:23:29+00:00 | [SERVE] top_retention_videos: median=0.3617s rows=10
+2026-12-07T12:23:29+00:00 | [DONE]
+2026-12-07T12:23:40+00:00 | === CP5 stage=benchmark source=processed spark=3.5.1 ===
+2026-12-07T12:23:45+00:00 | [BENCH] ghi CSV / Parquet / Partitioned Parquet ...
+2026-12-07T12:24:10+00:00 | [BENCH] {"protocol": {"same_dataset": "Silver 10 cột, cùng snapshot", "query": "SELECT country_code, COUNT(*) AS snapshots, SUM(views) AS total_views, ROUND(AVG(views_per_hour), 2) AS avg_views_per_hour FROM bench WHERE year_month = '2026-10' GROUP BY country_code ORDER BY total_views DESC", "filter": "year_month=2026-10", "spark": "3.5.1", "master": "local[*]", "shuffle_partitions": "8", "warmup": 1, "runs_per_format": 3, "order": "luân phiên xuôi/ngược"}, "sizes": {"csv": {"files": 8, "bytes": 512208363, "mb": 512.21}, "parquet": {"files": 8, "bytes": 213707714, "mb": 213.71}, "partitioned_parquet": {"files": 37, "bytes": 133848296, "mb": 133.85}}, "runs_seconds": {"csv": [1.0203, 0.8544, 0.8537], "parquet": [0.227, 0.2472, 0.2383], "partitioned_parquet": [0.2059, 0.1712, 0.1433]}, "median_seconds": {"csv": 0.8544, "parquet": 0.2383, "partitioned_parquet": 0.1712}, "correctness": {"csv_vs_parquet": true, "csv_vs_partitioned": true}, "storage_saving_pct_csv_vs_parquet": 58.28, "speedup_csv_over_parquet": 3.59, "speedup_csv_over_partitioned": 4.99, "generated_at_utc": "2026-12-07T12:24:10+00:00"}
+2026-12-07T12:24:10+00:00 | [DONE]
+2026-12-07T12:24:21+00:00 | === CP5 stage=rerun source=processed spark=3.5.1 ===
+2026-12-07T12:24:21+00:00 | [RERUN] rebuild Gold vào thư mục _rerun ...
+2026-12-07T12:25:01+00:00 | [GOLD] daily_country: {'files': 37, 'bytes': 5012934, 'mb': 5.01}
+2026-12-07T12:25:21+00:00 | [GOLD] daily_channel: {'files': 37, 'bytes': 195491663, 'mb': 195.49}
+2026-12-07T12:25:50+00:00 | [GOLD] channel_monthly: {'files': 37, 'bytes': 25178160, 'mb': 25.18}
+2026-12-07T12:26:06+00:00 | [GOLD] video_lifetime: {'files': 8, 'bytes': 151578118, 'mb': 151.58}
+2026-12-07T12:26:43+00:00 | [RERUN] {"daily_country": {"rows_main": 122938, "rows_rerun": 122938, "rows_equal": true, "diff_main_minus_rerun": 0, "diff_rerun_minus_main": 0, "logic_equal": true}, "daily_channel": {"rows_main": 5713713, "rows_rerun": 5713713, "rows_equal": true, "diff_main_minus_rerun": 0, "diff_rerun_minus_main": 0, "logic_equal": true}, "channel_monthly": {"rows_main": 966427, "rows_rerun": 966427, "rows_equal": true, "diff_main_minus_rerun": 0, "diff_rerun_minus_main": 0, "logic_equal": true}, "video_lifetime": {"rows_main": 1592208, "rows_rerun": 1592208, "rows_equal": true, "diff_main_minus_rerun": 0, "diff_rerun_minus_main": 0, "logic_equal": true}, "all_equal": true}
+2026-12-07T12:26:43+00:00 | [DONE]

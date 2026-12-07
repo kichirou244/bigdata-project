@@ -16,22 +16,22 @@
   },
   "baseline": {
     "runs": [
-      27.77,
-      15.21,
-      14.44
+      35.63,
+      18.92,
+      19.41
     ],
-    "median": 15.21
+    "median": 19.41
   },
   "optimized": {
     "runs": [
-      9.24,
-      8.32,
-      8.88
+      11.37,
+      10.34,
+      11.12
     ],
-    "median": 8.88
+    "median": 11.12
   },
-  "speedup_percent": 41.62,
-  "delta_seconds": 6.33,
+  "speedup_percent": 42.71,
+  "delta_seconds": 8.29,
   "correctness": "PASS",
   "assertions": [
     [

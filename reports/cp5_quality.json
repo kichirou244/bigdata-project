@@ -1,0 +1,28 @@
+{
+  "snapshot": "run_20261020T143013Z",
+  "input_rows": 6094047,
+  "accepted_rows": 6074658,
+  "rejected_rows": 19389,
+  "reconciliation_input_ok": true,
+  "silver_rows": 6074658,
+  "silver_duplicate_keys": 0,
+  "silver_key_unique": true,
+  "silver_nulls": {
+    "video_id": 0,
+    "trending_date": 0,
+    "country_code": 0,
+    "views": 0
+  },
+  "silver_unmatched_country": 0,
+  "silver_total_views": 53975658373501,
+  "gold_daily_rows": 122938,
+  "gold_daily_distinct_keys": 122938,
+  "gold_daily_grain_unique": true,
+  "gold_channel_rows": 5713713,
+  "gold_channel_distinct_keys": 5713713,
+  "gold_channel_grain_unique": true,
+  "gold_total_views": 53975658373501,
+  "gold_vs_silver_views_equal": true,
+  "gold_vs_silver_delta": 0,
+  "generated_at_utc": "2026-12-07T12:23:11+00:00"
+}
