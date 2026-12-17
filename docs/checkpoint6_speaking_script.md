@@ -1,59 +1,57 @@
-# KỊCH BẢN THUYẾT TRÌNH — ĐỒ ÁN 6 (CHECKPOINT 6: INTEGRATION & TESTING)
+# KỊCH BẢN THUYẾT TRÌNH — ĐỒ ÁN 6: TÍCH HỢP VÀ KIỂM THỬ HỆ THỐNG
 
-> Thời lượng dự kiến: ~5 phút (khoảng 45–50 giây / slide).
+> Thời lượng dự kiến: khoảng 5 phút (mỗi slide khoảng 45–50 giây).
 
 ---
 
 ## Slide 1: Kiến trúc triển khai thực tế
-- Chào thầy/cô và các bạn, hôm nay nhóm em trình bày **Checkpoint 6: Tích hợp & Kiểm thử hệ thống** cho đề tài **YouTube Trending Analytics**.
-- Về kiến trúc end-to-end, CP6 kế thừa trực tiếp tầng **Silver Parquet** từ CP5 làm nguồn đầu vào:
-  - **Ingest:** đọc dữ liệu Silver qua `FileStreamSource` (chế độ `file` mô phỏng Kafka để chạy ổn định trên môi trường local không cần Kafka server).
-  - **Process & Storage:** dùng **Spark Structured Streaming** để dedup, làm sạch, ghi ra **Streaming Silver** (Parquet append) và tổng hợp thành **Streaming Gold** theo grain `date × country`.
-  - **Serving:** dùng Spark SQL truy vấn trên các bảng Gold phục vụ analyst và dashboard.
-- Do giới hạn tài nguyên máy local (`4g` driver), nhóm giới hạn luồng demo ở mức **20.000 records** để tránh OOM.
+- Chào thầy cô và các bạn, hôm nay nhóm em trình bày **Đồ án 6** về phần tích hợp và kiểm thử hệ thống cho đề tài **Phân tích xu hướng YouTube**.
+- Đồ án 6 kế thừa trực tiếp dữ liệu sạch ở **tầng Silver** của Đồ án 5 để đưa vào luồng xử lý thời gian thực:
+  - **Đầu vào:** đọc dữ liệu Parquet theo luồng bằng chế độ giả lập Kafka trên file, giúp hệ thống chạy ổn định trên máy cá nhân mà không cần cài đặt máy chủ Kafka riêng.
+  - **Xử lý và lưu trữ:** dùng **Spark Structured Streaming** để làm sạch, loại trùng lặp, ghi nối tiếp ra tầng Silver và tổng hợp thành tầng Gold theo ngày và quốc gia.
+  - **Phục vụ dữ liệu:** dùng Spark SQL truy vấn trên các bảng Gold vừa tạo.
+- Do giới hạn bộ nhớ máy cá nhân là 4 GB, nhóm giới hạn luồng chạy thử ở mức **20.000 dòng** để tránh bị tràn bộ nhớ.
 
 ---
 
-## Slide 2: Demo End-to-End
-- Để chạy toàn bộ luồng streaming end-to-end, nhóm sử dụng lệnh:
-  `python src\cp6_streaming.py --mode file --trigger "5 seconds" --limit-records 20000`
-- Đầu vào là **20.000 bản ghi** từ snapshot `run_20261020T143013Z`.
-- Sau khi xử lý qua Structured Streaming:
-  - Tầng **Streaming Silver** ghi ra **3 file Parquet** (tổng dung lượng **2,66 MB**) với đầy đủ **20.000 dòng** đã dedup.
-  - Tầng **Streaming Gold** tổng hợp thành **3.479 nhóm** (`date × country`) với các KPI: `total_views`, `unique_videos`, `engagement_rate`.
-- Toàn bộ kết quả và log được lưu tại `reports/cp6_integration.json`, `reports/cp6_quality.json`, `reports/cp6_streaming_result.json` và `logs/cp6_streaming.log`.
+## Slide 2: Chạy thử toàn bộ hệ thống
+- Để chạy toàn bộ luồng từ đầu đến cuối, nhóm dùng lệnh chạy `cp6_streaming.py` với chế độ file, chu kỳ quét 5 giây và giới hạn 20.000 dòng.
+- Đầu vào là **20.000 dòng** từ bản dữ liệu mẫu của Đồ án 5.
+- Sau khi chạy qua Spark Structured Streaming:
+  - **Tầng Silver** ghi ra 3 file Parquet nặng **2,66 MB** với đủ 20.000 dòng đã loại trùng.
+  - **Tầng Gold** tổng hợp thành **3.479 nhóm** theo ngày và quốc gia, tính sẵn tổng lượt xem, số video và tỷ lệ tương tác.
+- Toàn bộ kết quả và nhật ký chạy đều được lưu tự động trong thư mục báo cáo và thư mục log.
 
 ---
 
 ## Slide 3: Kết quả kiểm thử
-- Nhóm thực hiện kiểm thử tích hợp thông qua script `src/cp6_integration.py` và đối chiếu với các tiêu chí chất lượng:
-  - **T02 — Grain unique:** kỳ vọng 0 bản ghi trùng lặp, thực tế **0** → **PASS**.
-  - **T04 — No null keys:** kỳ vọng 0 khóa bị null, thực tế **0** → **PASS**.
-  - **T06 — Integration end-to-end:** kiểm tra toàn bộ luồng từ producer → streaming → sink và đối chiếu số dòng với batch CP5 (`20.000 = 20.000`), kết quả **True** → **PASS**.
-- Tất cả bằng chứng kiểm thử đều được lưu tự động trong `reports/cp6_integration.json` và `reports/cp6_quality.json`.
+- Nhóm chạy bài kiểm thử tích hợp qua file `cp6_integration.py` và đạt toàn bộ các tiêu chí:
+  - **Kiểm tra trùng lặp:** không có dòng nào bị trùng khóa, đạt yêu cầu.
+  - **Kiểm tra thiếu dữ liệu:** không có dòng nào bị thiếu khóa chính, đạt yêu cầu.
+  - **Kiểm tra tích hợp toàn luồng:** đối chiếu số dòng giữa luồng xử lý mới và dữ liệu gốc của Đồ án 5 đều khớp nhau ở mức **20.000 dòng**, đạt yêu cầu.
+- Tất cả bằng chứng kiểm thử đều được lưu lại trong các file báo cáo JSON.
 
 ---
 
-## Slide 4: Benchmark & Monitoring
-- Về hiệu năng và giám sát, nhóm đo trên cùng môi trường `local[*]`, `4g` driver, Spark 3.5.1 với trigger **5 giây**:
-  - Thời gian chạy thực tế khoảng **2 phút** (2 micro-batch).
-  - Đầu ra ghi vào `data/streaming/silver/` (3 file, **2,66 MB**) và `data/streaming/gold/` (1 file, **0,14 MB**).
-  - Quá trình chạy hoàn tất (`completed`), **không phát sinh lỗi** (`Error: none`).
-- Thông số chi tiết được ghi nhận trong `reports/cp6_streaming_result.json` và `logs/cp6_streaming.log`.
+## Slide 4: Đo kiểm hiệu năng và giám sát
+- Nhóm chạy đo trên máy cá nhân với cấu hình 4 GB bộ nhớ cho Spark và chu kỳ quét 5 giây:
+  - Tổng thời gian chạy khoảng **2 phút**, xử lý xong trong 2 đợt quét.
+  - Dữ liệu đầu ra được ghi đầy đủ vào thư mục streaming với 2,66 MB ở tầng Silver và 0,14 MB ở tầng Gold.
+  - Quá trình chạy hoàn tất suôn sẻ và không phát sinh lỗi nào.
 
 ---
 
-## Slide 5: Nghiệm thu thử & Kế hoạch P7
-- Đánh giá hiện trạng hệ thống ở mốc CP6: **READY** cho buổi bảo vệ cuối kỳ.
-- Rủi ro lớn nhất đã được ghi nhận là **chưa dùng Kafka server thật** (đang dùng `file` mode mô phỏng) do giới hạn môi trường local.
-- Về bàn giao: repo đã cập nhật README, commit `cp6-streaming-integrated`, dữ liệu streaming nằm trong `data/streaming/`, và `cp6_integration.py` đã chạy **PASSED**.
-- Kịch bản demo cuối kỳ: chạy trực tiếp `cp6_streaming.py --mode file`; phương án dự phòng là dùng kết quả batch CP5 nếu môi trường gặp sự cố.
+## Slide 5: Đánh giá sẵn sàng và kế hoạch tiếp theo
+- Hiện tại, hệ thống ở **Đồ án 6** đã ở trạng thái **sẵn sàng** cho buổi bảo vệ cuối kỳ.
+- Điểm hạn chế duy nhất là chưa kết nối máy chủ Kafka thật mà đang dùng chế độ giả lập trên file do giới hạn máy cá nhân.
+- Mã nguồn, tài liệu hướng dẫn và dữ liệu chạy thử đều đã được đóng gói và kiểm thử thành công.
+- Khi demo cuối kỳ, nhóm sẽ chạy trực tiếp luồng streaming này; nếu máy gặp sự cố sẽ dùng kết quả từ Đồ án 5 để dự phòng.
 
 ---
 
-## Slide 6: Kế hoạch hoàn thiện trước Buổi 15
-- Trước buổi Final Defense (Buổi 15), nhóm đặt ra các đầu việc hoàn thiện:
-  - **Việc 1:** sẵn sàng nâng `limit_records` lên `100.000+` khi có môi trường cluster lớn hơn.
-  - **Việc 2:** hỗ trợ chuyển sang `mode kafka` để kết nối Kafka server thật khi triển khai thực tế.
-  - **Chuẩn bị Final Defense:** chốt kịch bản demo end-to-end, kiểm tra chéo số liệu giữa CP5 và CP6, và freeze commit/tag bản cuối.
-- Phần trình bày Checkpoint 6 của nhóm đến đây là hết, cảm ơn thầy/cô và các bạn đã lắng nghe.
+## Slide 6: Kế hoạch hoàn thiện trước buổi bảo vệ cuối kỳ
+- Trước buổi bảo vệ cuối kỳ, nhóm đặt ra 3 việc cần hoàn thiện:
+  - **Thứ nhất:** sẵn sàng nâng giới hạn lên trên 100.000 dòng khi có máy chủ mạnh hơn.
+  - **Thứ hai:** hỗ trợ chuyển sang kết nối máy chủ Kafka thật khi triển khai thực tế.
+  - **Thứ ba:** chốt kịch bản demo, đối chiếu lại số liệu giữa Đồ án 5 và Đồ án 6, rồi khóa phiên bản mã nguồn cuối cùng để nộp bài.
+- Phần trình bày Đồ án 6 của nhóm em đến đây là hết, cảm ơn thầy cô và các bạn đã lắng nghe.
