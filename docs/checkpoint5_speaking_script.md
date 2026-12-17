@@ -8,7 +8,7 @@
 
 ### Slide 1: Kiến trúc lưu trữ
 - Chào thầy cô và các bạn, em là **Châu**. Hôm nay em và bạn **Linh** sẽ đại diện nhóm trình bày **Đồ án 5** về phần lưu trữ và phục vụ dữ liệu cho đề tài **Phân tích xu hướng YouTube**.
-- Nhóm em tổ chức dữ liệu theo mô hình 3 tầng:
+- Nhóm em tổ chức dữ liệu theo mô hình 4 tầng:
   - **Tầng Bronze:** giữ nguyên dữ liệu CSV gốc, kèm theo mã kiểm tra toàn vẹn để đối chiếu.
   - **Tầng Silver:** làm sạch dữ liệu, loại bỏ các dòng trùng lặp và lưu dưới dạng Parquet nén Snappy.
   - **Tầng Gold:** tổng hợp thành 4 bảng chỉ số nghiệp vụ để phục vụ phân tích.
