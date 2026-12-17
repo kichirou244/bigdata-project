@@ -151,3 +151,31 @@ Silver Parquet (batch CP5)
 - **Môn**: Big Data
 - **Đồ án 5**: Storage & Serving (Buổi 11 + 12)
 - **Đồ án 6**: Kafka & Structured Streaming (Buổi 13 + 14)
+
+
+---
+
+## 🚀 Checkpoint 6: Kafka & Structured Streaming + Integration Testing
+
+Checkpoint 6 extends the pipeline with **Streaming** (`src/cp6_kafka_producer.py`, `src/cp6_streaming.py`) and **Integration Testing** (`src/cp6_integration.py`):
+
+- **Producer (`cp6_kafka_producer.py`):** Reads Silver Parquet and emits records to Kafka topic `youtube-trending-silver` (or simulated JSON file stream in `file` mode).
+- **Structured Streaming (`cp6_streaming.py`):** Consumes the stream, applies schema/dedup/quality checks, and writes Streaming Silver (Parquet append) and Streaming Gold (Parquet batch).
+- **Integration Test (`cp6_integration.py`):** Verifies end-to-end producer → streaming → sink against CP5 batch (`batch_rows = stream_rows = 20,000`, `null_keys = 0`, `dup_keys = 0`, `grain_unique = true`, `passed = true`).
+
+```powershell
+# Run CP6 integration test (file mode, 20,000 records):
+.venv\Scripts\python.exe src\cp6_integration.py
+```
+
+- **Reports:** `reports/cp6_integration.json`, `reports/cp6_quality.json`, `reports/cp6_streaming_result.json`, `reports/cp6_producer_result.json`
+- **Slide:** `docs/Checkpoint6_Report_YouTube_Trending.pptx`
+- **Handover:** `EO_CP6_TONG_QUAN.md`
+
+---
+
+## 🎓 Checkpoint 7: Final Defense
+
+- **Slide:** `docs/Checkpoint7_Report_YouTube_Trending.pptx` (10-slide final defense deck)
+- **Handover:** `EO_CP7_TONG_QUAN.md` (full summary CP1–CP7, defense Q&A, limitations)
+- **Git tag:** `final-defense`

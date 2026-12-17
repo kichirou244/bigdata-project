@@ -43,8 +43,8 @@ Sink:
 | Integration Test | `src/cp6_integration.py` — producer → streaming → so sánh CP5 | ✅ Hoàn tất (PASSED) |
 | Quality | `reports/cp6_quality.json` — null_keys=0, dup_keys=0, grain_unique=true | ✅ Hoàn tất |
 | Integration | `reports/cp6_integration.json` — batch_rows=stream_rows=20000 | ✅ Hoàn tất |
-| README | Cập nhật thêm CP6 | ✅ Chưa làm |
-| Slide | 6-slide deck CP6 | ✅ Chưa làm |
+| README | Cập nhật thêm CP6 | ✅ Hoàn tất (trong `README.md`) |
+| Slide | 6-slide deck CP6 | ✅ Hoàn tất (`docs/Checkpoint6_Report_YouTube_Trending.pptx`) |
 
 ---
 
