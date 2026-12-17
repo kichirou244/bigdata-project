@@ -55,3 +55,8 @@ build/
 .DS_Store
 Thumbs.db
 ~$*.docx   # file khoá tạm của Word (~$...docx)
+
+# Spark local temp files on Windows
+*.dll
+*.so
+hsperfdata_*/

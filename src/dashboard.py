@@ -37,7 +37,8 @@ def get_con() -> duckdb.DuckDBPyConnection:
 
 def run_query(con, sql: str, params=None):
     t0 = time.perf_counter()
-    df = con.execute(sql, params).df()
+    with con.cursor() as cur:
+        df = cur.execute(sql, params).df()
     return df, (time.perf_counter() - t0) * 1000
 
 
